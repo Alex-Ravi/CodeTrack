@@ -1,8 +1,8 @@
 # CodeTrack — Smart DSA Progress Tracker & Revision Analytics
 
-**CodeTrack** is a modern, responsive Data Structures & Algorithms (DSA) workspace built with **React**, **Vite**, **Tailwind CSS**, and **Recharts**. It helps developers and interview candidates track solved problems across LeetCode and Codeforces, retain patterns using a **3/7/15/30-day spaced-repetition scheduler**, document structured problem notes, and identify weak topics through live analytics.
+**CodeTrack** is a modern, responsive Data Structures & Algorithms (DSA) workspace built with **React**, **Vite**, **Tailwind CSS**, and **Recharts**. It helps developers and interview candidates track solved problems across LeetCode and Codeforces, retain patterns using a **3/7/15/30-day spaced-repetition scheduler**, document structured problem notes, and identify weak topics through interactive analytics computed from their workspace data.
 
-> **Current Status:** Frontend Phases **1–6** complete with `localStorage` persistence and a mock LeetCode/Codeforces sync adapter (`src/services/platformService.js`), architected cleanly for Phase 7's Express + MongoDB Atlas + JWT backend integration.
+> **Current Status:** Frontend Phases **1–6** complete with `localStorage` persistence and **mock LeetCode/Codeforces synchronization** (`src/services/platformService.js`). Real backend persistence, authentication, and live external API integration are **planned** for Phase 7.
 
 ---
 
@@ -20,9 +20,9 @@
 - **Weak-Topic Analytics & Goals (`/analytics`)**
   - Topic mastery scoring with color-coded horizontal bar chart, difficulty mix donut chart, **16-week consistency heatmap**, actionable practice recommendations, and custom preparation goals tied to live metrics.
 - **Contest Analysis (`/contests`)**
-  - Dual-line LeetCode & Codeforces rating trajectory chart, contest accuracy insights, post-contest retrospective logs, add/delete contest modal, and graceful empty states.
+  - Dual-line LeetCode & Codeforces rating trajectory chart using mock contest history and user-logged entries, contest accuracy insights, post-contest retrospective logs, add/delete contest modal, and graceful empty states.
 - **Settings & Mock Platform Sync (`/settings`)**
-  - Configurable LeetCode and Codeforces handles with simulated syncing/disconnecting, profile editor, auto-schedule preference, **JSON backup export/import**, and **Reset Demo Data**.
+  - Configurable LeetCode and Codeforces handles with **simulated (mock) syncing** and disconnect controls (live API sync is planned for Phase 7), profile editor, auto-schedule preference, **JSON backup export/import**, and **Reset Demo Data**.
 - **Global Productivity Tools**
   - `Ctrl+K` / `Cmd+K` **Quick Search** command palette (synced live with `/problems?search=...`), due-revision notifications popover, toast feedback, and responsive sidebar/mobile drawer navigation.
 
@@ -30,7 +30,7 @@
 
 ## Screenshots
 
-Add screenshots of your running app to `docs/screenshots/` and GitHub will render them automatically:
+Add screenshots of your running app at the paths below so GitHub renders them in this layout (image files are not yet present in the repository):
 
 | Dashboard (Single-Screen Overview) | Problem Tracker |
 | :---: | :---: |
@@ -108,7 +108,7 @@ codetrack/
 ## Getting Started
 
 ### Prerequisites
-- **Node.js** `v18+` (recommended `v20+`)
+- **Node.js** `v20.19+` or `v22.12+` (compatible with Vite 8)
 - **npm** `v9+`
 
 ### Local Setup
@@ -148,11 +148,11 @@ Open **http://localhost:5173** in your browser. The workspace loads immediately 
 - [x] **Phase 4:** Smart revision scheduler (3 / 7 / 15 / 30-day intervals)
 - [x] **Phase 5:** Problem notes (approach, mistakes, time & space complexity, code snippets)
 - [x] **Phase 6:** Weak-topic analytics, preparation goals, and contest analysis
-- [ ] **Phase 7:** Express + MongoDB Atlas backend, JWT authentication, and live LC/CF API integration
+- [ ] **Phase 7:** Express + MongoDB Atlas backend, JWT authentication, and **planned** live LeetCode/Codeforces API integration
 - [ ] **Phase 8:** Unit tests (Vitest), route-level code splitting, and cloud deployment
 
 ---
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE).
