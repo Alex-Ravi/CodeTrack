@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard,
   Code2,
@@ -6,65 +7,121 @@ import {
   ChartNoAxesCombined,
   Trophy,
   Settings,
-} from "lucide-react";
+  X,
+} from 'lucide-react'
+import { useApp } from '../context/useApp'
 
 const navigation = [
-  { name: "Dashboard", icon: LayoutDashboard },
-  { name: "Problems", icon: Code2 },
-  { name: "Revision", icon: RefreshCcw },
-  { name: "Notes", icon: BookOpen },
-  { name: "Analytics", icon: ChartNoAxesCombined },
-  { name: "Contests", icon: Trophy },
-];
+  { name: 'Dashboard', to: '/', icon: LayoutDashboard, end: true },
+  { name: 'Problems', to: '/problems', icon: Code2 },
+  { name: 'Revision', to: '/revision', icon: RefreshCcw, badgeKey: 'dueCount' },
+  { name: 'Notes', to: '/notes', icon: BookOpen },
+  { name: 'Analytics', to: '/analytics', icon: ChartNoAxesCombined },
+  { name: 'Contests', to: '/contests', icon: Trophy },
+]
 
-function Sidebar() {
-  return (
-    <aside className="w-64 shrink-0 min-h-screen bg-slate-900 border-r border-slate-800 p-5 flex flex-col">
+export default function Sidebar({ mobileOpen, onClose }) {
+  const { metrics } = useApp()
+
+  const content = (
+    <aside className="w-56 shrink-0 h-full bg-slate-900 border-r border-slate-800/90 px-4 py-5 flex flex-col">
       {/* Logo */}
-      <div className="flex items-center gap-3 mb-10">
-        <div className="bg-indigo-600 p-2 rounded-lg">
-          <Code2 size={22} />
+      <div className="flex items-center justify-between mb-8 px-1">
+        <div className="flex items-center gap-2.5">
+          <div className="bg-indigo-600 p-2 rounded-lg">
+            <Code2 size={18} className="text-white" />
+          </div>
+          <h1 className="text-lg font-bold text-white tracking-tight">CodeTrack</h1>
         </div>
 
-        <h1 className="text-xl font-bold text-white">
-          CodeTrack
-        </h1>
+        <button
+          type="button"
+          onClick={onClose}
+          className="lg:hidden p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+          aria-label="Close navigation"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       {/* Navigation */}
-      <p className="text-xs text-slate-500 uppercase tracking-wider mb-4">
+      <p className="px-2 text-[11px] font-medium text-slate-500 uppercase tracking-wider mb-2.5">
         Workspace
       </p>
 
-      <nav className="flex flex-col gap-2">
-        {navigation.map((item, index) => {
-          const Icon = item.icon;
+      <nav className="flex flex-col gap-1">
+        {navigation.map((item) => {
+          const Icon = item.icon
+          const badge = item.badgeKey === 'dueCount' ? metrics.dueCount : 0
 
           return (
-            <button
+            <NavLink
               key={item.name}
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm transition ${
-                index === 0
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-400 hover:bg-slate-800 hover:text-white"
-              }`}
+              to={item.to}
+              end={item.end}
+              onClick={onClose}
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                  isActive
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-slate-400 hover:bg-slate-800/80 hover:text-white'
+                }`
+              }
             >
-              <Icon size={19} />
-              {item.name}
-            </button>
-          );
+              {({ isActive }) => (
+                <>
+                  <span className="flex items-center gap-3">
+                    <Icon size={17} />
+                    {item.name}
+                  </span>
+                  {badge > 0 && (
+                    <span
+                      className={`min-w-5 h-5 px-1.5 rounded-full text-[10px] font-semibold flex items-center justify-center ${
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-purple-500/20 text-purple-300'
+                      }`}
+                    >
+                      {badge}
+                    </span>
+                  )}
+                </>
+              )}
+            </NavLink>
+          )
         })}
       </nav>
 
-      {/* Settings */}
-      <div className="mt-auto">
-        <button className="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white">
-          <Settings size={19} />
+      {/* Bottom Settings */}
+      <div className="mt-auto pt-4">
+        <NavLink
+          to="/settings"
+          onClick={onClose}
+          className={({ isActive }) =>
+            `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+              isActive
+                ? 'bg-indigo-600 text-white'
+                : 'text-slate-400 hover:bg-slate-800/80 hover:text-white'
+            }`
+          }
+        >
+          <Settings size={17} />
           Settings
-        </button>
+        </NavLink>
       </div>
     </aside>
-  );
-}
+  )
 
-export default Sidebar;
+  return (
+    <>
+      <div className="hidden lg:block h-screen sticky top-0">{content}</div>
+
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="fixed inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose} />
+          <div className="relative z-10 h-full">{content}</div>
+        </div>
+      )}
+    </>
+  )
+}
