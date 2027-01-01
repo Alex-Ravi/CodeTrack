@@ -24,7 +24,7 @@ export default function Topbar({ onOpenMenu, onOpenSearch, compact = false }) {
     <header
       className={`shrink-0 flex items-center justify-between gap-4 px-4 sm:px-6 ${
         compact
-          ? 'pt-3 pb-2'
+          ? 'h-14 border-b border-slate-800/60 bg-slate-950/60 backdrop-blur-sm'
           : 'sticky top-0 z-30 h-16 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80'
       }`}
     >
